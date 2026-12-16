@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="dc-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="52%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="dc-glow" x1="12" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="dc-spark" x1="36" y1="12" x2="52" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#BAE6FD" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded squircle badge -->
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#dc-bg)" />
+  <rect x="4" y="4" width="56" height="56" rx="15" stroke="url(#dc-glow)" stroke-width="1.5" />
+  <!-- Subtle architectural grid ring -->
+  <path d="M16 46L32 54L48 46" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Code chevrons: < / > -->
+  <path d="M23 23L13.5 32.5L23 42" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M41 23L50.5 32.5L41 42" stroke="#E0E7FF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M35.5 20L28.5 45" stroke="#7DD3FC" stroke-width="3.6" stroke-linecap="round" />
+  <!-- AI four-point star spark -->
+  <path d="M46.5 11.5L48.1 15.9L52.5 17.5L48.1 19.1L46.5 23.5L44.9 19.1L40.5 17.5L44.9 15.9L46.5 11.5Z" fill="url(#dc-spark)" />
+</svg>

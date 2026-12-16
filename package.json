@@ -1,0 +1,16 @@
+{
+  "name": "devcraft-fullstack-ai-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DevCraft · 全栈与 AI 实战指南 — 面向工程一线的全栈开发、云原生运维与 AI 应用体系化知识库",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "mermaid": "^11.4.1",
+    "vitepress": "^1.6.4"
+  }
+}

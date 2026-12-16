@@ -1,0 +1,194 @@
+export interface ChapterItem {
+  /** Stable canonical ID derived from docs relativePath without .md */
+  id: string
+  /** Display title */
+  title: string
+  /** Short badge/tag */
+  level: '核心' | '进阶' | '实战'
+  /** Estimated read time in minutes */
+  minutes: number
+  /** VitePress route path starting with / */
+  link: string
+  /** Whether this chapter includes interactive quiz */
+  hasQuiz?: boolean
+}
+
+export interface TrackSection {
+  key: string
+  title: string
+  shortTitle: string
+  description: string
+  accent: string
+  icon: string
+  indexLink: string
+  chapters: ChapterItem[]
+}
+
+export const CURRICULUM: TrackSection[] = [
+  {
+    key: 'roadmap',
+    title: '学习路线',
+    shortTitle: '成长路线',
+    description: '从全栈底座到 AI Agent 工程化，明确阶段目标、核心能力与可验证里程碑。',
+    accent: '#2563EB',
+    icon: '🧭',
+    indexLink: '/roadmap/',
+    chapters: [
+      {
+        id: 'roadmap/index',
+        title: '全栈工程师成长路线图',
+        level: '核心',
+        minutes: 10,
+        link: '/roadmap/'
+      },
+      {
+        id: 'roadmap/ai-engineer',
+        title: 'AI 应用与 Agent 工程师成长路线图',
+        level: '进阶',
+        minutes: 12,
+        link: '/roadmap/ai-engineer'
+      }
+    ]
+  },
+  {
+    key: 'backend',
+    title: '后端与架构',
+    shortTitle: '后端架构',
+    description: '夯实 JVM、并发、分布式缓存与数据一致性，构建高可用服务端系统。',
+    accent: '#4F46E5',
+    icon: '⚙️',
+    indexLink: '/backend/',
+    chapters: [
+      {
+        id: 'backend/index',
+        title: 'Java 后端工程核心知识地图',
+        level: '核心',
+        minutes: 12,
+        link: '/backend/'
+      },
+      {
+        id: 'backend/caching-and-concurrency',
+        title: '高并发与 Redis 缓存架构实战',
+        level: '实战',
+        minutes: 15,
+        link: '/backend/caching-and-concurrency',
+        hasQuiz: true
+      }
+    ]
+  },
+  {
+    key: 'frontend',
+    title: '前端开发',
+    shortTitle: '现代前端',
+    description: 'TypeScript 类型体系、React 组件架构、状态分层与现代构建性能优化。',
+    accent: '#0891B2',
+    icon: '🎨',
+    indexLink: '/frontend/',
+    chapters: [
+      {
+        id: 'frontend/index',
+        title: '现代 TypeScript + React 前端工程化实践',
+        level: '核心',
+        minutes: 12,
+        link: '/frontend/'
+      },
+      {
+        id: 'frontend/vite-and-performance',
+        title: 'Vite / Rsbuild 构建优化与前端性能实战',
+        level: '进阶',
+        minutes: 11,
+        link: '/frontend/vite-and-performance'
+      }
+    ]
+  },
+  {
+    key: 'devops',
+    title: '云原生与运维',
+    shortTitle: '云原生运维',
+    description: 'Docker 生产安全规范与 Kubernetes 核心对象、网络链路和线上排障指南。',
+    accent: '#0D9488',
+    icon: '🐳',
+    indexLink: '/devops/',
+    chapters: [
+      {
+        id: 'devops/index',
+        title: 'Docker 与 Docker Compose 生产落地清单',
+        level: '核心',
+        minutes: 12,
+        link: '/devops/'
+      },
+      {
+        id: 'devops/kubernetes-essentials',
+        title: 'Kubernetes 核心对象与线上排障速查',
+        level: '实战',
+        minutes: 15,
+        link: '/devops/kubernetes-essentials',
+        hasQuiz: true
+      }
+    ]
+  },
+  {
+    key: 'ai',
+    title: 'AI 与工程实践',
+    shortTitle: 'AI 工程',
+    description: '从 Prompt/Context 工程到 RAG、Function Calling、MCP 与可控 Agent 闭环。',
+    accent: '#7C3AED',
+    icon: '🤖',
+    indexLink: '/ai/',
+    chapters: [
+      {
+        id: 'ai/index',
+        title: '大模型核心概念与 Prompt / Context 工程实践',
+        level: '核心',
+        minutes: 12,
+        link: '/ai/'
+      },
+      {
+        id: 'ai/agent-mcp-rag',
+        title: 'RAG、Function Calling、MCP 与 AI Agent 实战架构入门',
+        level: '实战',
+        minutes: 16,
+        link: '/ai/agent-mcp-rag',
+        hasQuiz: true
+      }
+    ]
+  },
+  {
+    key: 'troubleshooting',
+    title: '实战踩坑录',
+    shortTitle: '排障踩坑',
+    description: '系统化线上排障方法论，沉淀构建、依赖源、网络与容器高频故障根因速查。',
+    accent: '#D97706',
+    icon: '🛠️',
+    indexLink: '/troubleshooting/',
+    chapters: [
+      {
+        id: 'troubleshooting/index',
+        title: '线上问题系统化排查方法论',
+        level: '核心',
+        minutes: 10,
+        link: '/troubleshooting/'
+      },
+      {
+        id: 'troubleshooting/common-build-and-docker-pitfalls',
+        title: '常见构建、依赖源与容器排障速查',
+        level: '实战',
+        minutes: 13,
+        link: '/troubleshooting/common-build-and-docker-pitfalls'
+      }
+    ]
+  }
+]
+
+export const ALL_CHAPTERS: (ChapterItem & { trackKey: string; trackTitle: string })[] =
+  CURRICULUM.flatMap((track) =>
+    track.chapters.map((chapter) => ({
+      ...chapter,
+      trackKey: track.key,
+      trackTitle: track.title
+    }))
+  )
+
+export function normalizeChapterId(relativePath: string): string {
+  return relativePath.replace(/\\/g, '/').replace(/\.md$/i, '')
+}
