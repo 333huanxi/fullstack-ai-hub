@@ -190,6 +190,11 @@ watch(isDark, () => {
   display: block;
 }
 
+.dc-mermaid-canvas :deep(svg p) {
+  line-height: 1.5;
+  margin: 0;
+}
+
 .dc-mermaid-loading {
   padding: 32px 16px;
   text-align: center;

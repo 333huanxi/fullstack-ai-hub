@@ -3,6 +3,8 @@ export interface ChapterItem {
   id: string
   /** Display title */
   title: string
+  /** Optional sidebar sub-group title within the track (e.g. 'Java 基础') */
+  group?: string
   /** Short badge/tag */
   level: '核心' | '进阶' | '实战'
   /** Estimated read time in minutes */
@@ -72,6 +74,15 @@ export const CURRICULUM: TrackSection[] = [
         level: '实战',
         minutes: 15,
         link: '/backend/caching-and-concurrency',
+        hasQuiz: true
+      },
+      {
+        id: 'backend/java-basics/generics',
+        title: 'Java 泛型完全详解',
+        group: 'Java 基础',
+        level: '核心',
+        minutes: 25,
+        link: '/backend/java-basics/generics',
         hasQuiz: true
       }
     ]

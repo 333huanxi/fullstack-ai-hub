@@ -136,6 +136,8 @@ export interface ChapterItem {
   id: string
   /** 必填：侧边栏、专栏卡片与进度看板展示的文章标题 */
   title: string
+  /** 可选：专栏内二级分组名称（如 'Java 基础'），配置后在左侧边栏自动生成独立可折叠分组；省略则归入该专栏主分组 */
+  group?: string
   /** 必填：难度/定位徽章，仅允许 '核心' | '进阶' | '实战' 三个值 */
   level: '核心' | '进阶' | '实战'
   /** 必填：预计阅读时长（单位：分钟，整数） */
@@ -153,6 +155,7 @@ export interface ChapterItem {
 {
   id: 'backend/mysql-index-tuning',       // 对应 docs/backend/mysql-index-tuning.md
   title: 'MySQL 索引设计与慢查询优化实战', // 侧边栏与看板标题
+  // group: 'Java 基础',                  // 可选：需要归入专栏内二级分组时填写，省略则归入主分组
   level: '实战',                          // 只能选：'核心' | '进阶' | '实战'
   minutes: 14,                            // 预计阅读分钟数
   link: '/backend/mysql-index-tuning',    // 必须以 / 开头，不写 .md 后缀
@@ -210,7 +213,7 @@ DevCraft 将全站导航划分为三层，全部遵循“少写重复配置”�
 
 | 自动联动位置 | 实现机制 |
 | --- | --- |
-| **左侧边栏（本专栏章节 + 快捷切换专栏）** | `config.mts` 中的 `buildSidebar()` 自动读取 `CURRICULUM` 生成 |
+| **左侧边栏（本专栏章节 + 二级分组 + 快捷切换专栏）** | `config.mts` 中的 `buildSidebar()` 自动读取 `CURRICULUM` 生成；配置了 `group` 的章节会自动按 `group` 名聚合为默认展开的可折叠分组 |
 | **首页「专栏快速导航」** | `<ColumnShowcase />` 读取 `CURRICULUM` 渲染卡片、篇数、标签与时长 |
 | **首页 / 路线页「个人学习进度看板」** | `<LearningDashboard />` 与 `useLearningProgress.ts` 读取 `ALL_CHAPTERS` 统计完成度与「含自测」徽章 |
 | **文末「上一篇 / 下一篇」翻页** | VitePress 自动按左侧边栏 `chapters` 数组顺序衔接上一篇和下一篇 |

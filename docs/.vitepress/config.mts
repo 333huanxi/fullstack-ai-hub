@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, type DefaultTheme } from 'vitepress'
 import { CURRICULUM } from './curriculum'
 
 const rawBase = process.env.VITEPRESS_BASE || '/'
@@ -47,25 +47,54 @@ function tokenizeChineseAware(text: string): string[] {
   return Array.from(tokens)
 }
 
-function buildSidebar() {
-  const sidebar: Record<string, { text: string; items: { text: string; link: string }[] }[]> = {}
+function buildSidebar(): DefaultTheme.SidebarMulti {
+  const sidebar: DefaultTheme.SidebarMulti = {}
   for (const track of CURRICULUM) {
-    sidebar[`/${track.key}/`] = [
-      {
-        text: `${track.icon} ${track.title}`,
-        items: track.chapters.map((ch) => ({
-          text: ch.title,
-          link: ch.link
-        }))
-      },
-      {
-        text: '快捷切换专栏',
-        items: CURRICULUM.filter((other) => other.key !== track.key).map((other) => ({
-          text: `${other.icon} ${other.title}`,
-          link: other.indexLink
-        }))
+    const mainItems: DefaultTheme.SidebarItem[] = []
+    const groupedMap = new Map<string, DefaultTheme.SidebarItem[]>()
+
+    for (const ch of track.chapters) {
+      const item: DefaultTheme.SidebarItem = {
+        text: ch.title,
+        link: ch.link
       }
-    ]
+      if (ch.group) {
+        const list = groupedMap.get(ch.group)
+        if (list) {
+          list.push(item)
+        } else {
+          groupedMap.set(ch.group, [item])
+        }
+      } else {
+        mainItems.push(item)
+      }
+    }
+
+    const groups: DefaultTheme.SidebarItem[] = []
+    if (mainItems.length > 0) {
+      groups.push({
+        text: `${track.icon} ${track.title}`,
+        items: mainItems
+      })
+    }
+
+    for (const [groupName, items] of groupedMap.entries()) {
+      groups.push({
+        text: groupName,
+        collapsed: false,
+        items
+      })
+    }
+
+    groups.push({
+      text: '快捷切换专栏',
+      items: CURRICULUM.filter((other) => other.key !== track.key).map((other) => ({
+        text: `${other.icon} ${other.title}`,
+        link: other.indexLink
+      }))
+    })
+
+    sidebar[`/${track.key}/`] = groups
   }
   return sidebar
 }

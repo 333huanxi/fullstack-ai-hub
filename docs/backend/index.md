@@ -78,4 +78,5 @@ spring:
 
 ## 下一步深入实战
 
-缓存与高并发是后端面试和生产事故的最高频领域，立即进入下一篇专题：[高并发与 Redis 缓存架构实战](/backend/caching-and-concurrency)。
+- **夯实语言底座（Java 基础）**：深入理解编译期类型安全、PECS 法则、类型擦除与运行时反射机制，进入专题：[Java 基础 → Java 泛型完全详解](/backend/java-basics/generics)。
+- **高并发与缓存架构**：缓存与高并发是后端面试和生产事故的最高频领域，立即进入专题：[高并发与 Redis 缓存架构实战](/backend/caching-and-concurrency)。
