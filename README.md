@@ -4,6 +4,7 @@
 
 - 在线访问地址：<https://333huanxi.github.io/fullstack-ai-hub/>
 - GitHub 仓库地址：<https://github.com/333huanxi/fullstack-ai-hub>
+- 作者写作与维护手册：[WRITING_GUIDE.md](./WRITING_GUIDE.md)（完整目录结构、新增文章 3 步模板、专栏/目录管理、图片/Mermaid/测验组件与运维排障）
 - 全中文界面与本地全文搜索（`Ctrl + K` 秒搜，支持中文分词）
 - 浅色 / 深色双主题自适应与 Mermaid 矢量架构图自动渲染
 - 基于浏览器 `localStorage` 的零数据库学习进度看板、文章底部一键打卡与随堂小测验组件
@@ -34,6 +35,8 @@ npm run docs:preview
 
 1. **创建 Markdown 文件**：在对应专栏目录（如 `docs/backend/`、`docs/ai/`）新建 `.md` 文件，支持标准代码高亮、Mermaid 流程图以及随堂测验组件 `<QuizCard />`；每篇教程底部会自动挂载「标记本节已学完」打卡条，无需手动引入。
 2. **登记到目录配置**：打开 `docs/.vitepress/curriculum.ts`，在对应专栏的 `chapters` 数组中追加一条章节元数据，侧边栏、首页专栏导航和学习进度看板会自动同步更新。
+
+> 完整的新增文章模板、3 种目录管理方式、本地图片 / Mermaid / `<QuizCard />` 可复制示例及排障速查，详见根目录 **[WRITING_GUIDE.md](./WRITING_GUIDE.md)**。
 
 ---
 
