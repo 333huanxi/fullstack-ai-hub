@@ -78,5 +78,15 @@ spring:
 
 ## 下一步深入实战
 
-- **夯实语言底座（Java 基础）**：深入理解编译期类型安全、PECS 法则、类型擦除与运行时反射机制，进入专题：[Java 基础 → Java 泛型完全详解](/backend/java-basics/generics)。
-- **高并发与缓存架构**：缓存与高并发是后端面试和生产事故的最高频领域，立即进入专题：[高并发与 Redis 缓存架构实战](/backend/caching-and-concurrency)。
+### Java 基础核心难点专题（6 篇硬核长文）
+
+- **[Java 泛型完全详解](/backend/java-basics/generics)**：系统掌握 PECS 黄金法则、类型擦除与桥方法、运行时 Super Type Token 反射及 8 大限制。
+- **[Java 反射、动态代理与注解原理详解](/backend/java-basics/reflection-and-proxy)**：吃透 `Class` 初始化差异、`Inflation` 阈值与 `MethodHandle`、JDK 动态代理 vs CGLIB（`FastClass`）、注解代理本质与 Spring `@Transactional` / MyBatis Mapper 落地原理。
+- **[Java 内存模型（JMM）、volatile 与锁升级底层原理](/backend/java-basics/jmm-and-concurrency)**：厘清 JMM 与运行时数据区区别、Happens-Before 8 大规则、`volatile` 内存屏障与 DCL 单例、CAS/`LongAdder` 以及 `synchronized` Mark Word 与锁升级全链路。
+- **[AQS、ReentrantLock、线程池与 ThreadLocal 深度剖析](/backend/java-basics/aqs-and-threadpool)**：穿透 AQS 双向同步队列与 `ConditionObject`、读写锁降级、`ThreadPoolExecutor` 真实提交流程与 `Worker` 不可重入锁设计，以及 `ThreadLocal` 强弱引用链与线程池复用避坑。
+- **[JVM 类加载机制、双亲委派与内存/GC 核心原理](/backend/java-basics/jvm-classloading-and-gc)**：掌握类初始化主动/被动引用、双亲委派与 SPI/Tomcat 打破委派、64 位对象布局与压缩指针、三色标记并发漏标（CMS 增量更新 vs G1 SATB）及 G1/ZGC 排障速查。
+- **[Java 集合底层、HashMap 与 ConcurrentHashMap 演进详解](/backend/java-basics/collections-and-hashmap)**：拆解集合选型与 LRU、`HashMap` 扰动函数/树化双条件/高低位扩容神技、`ConcurrentHashMap` JDK 7→8 桶头锁与多线程协助扩容，以及 `Fail-Fast` vs `Fail-Safe`。
+
+### 分布式架构与缓存进阶
+
+- **[高并发与 Redis 缓存架构实战](/backend/caching-and-concurrency)**：缓存与高并发是后端面试和生产事故的最高频领域，系统掌握穿透/击穿/雪崩防护、双写一致性与分布式锁实战。

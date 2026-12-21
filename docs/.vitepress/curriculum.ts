@@ -84,6 +84,51 @@ export const CURRICULUM: TrackSection[] = [
         minutes: 25,
         link: '/backend/java-basics/generics',
         hasQuiz: true
+      },
+      {
+        id: 'backend/java-basics/reflection-and-proxy',
+        title: 'Java 反射、动态代理与注解原理详解',
+        group: 'Java 基础',
+        level: '核心',
+        minutes: 22,
+        link: '/backend/java-basics/reflection-and-proxy',
+        hasQuiz: true
+      },
+      {
+        id: 'backend/java-basics/jmm-and-concurrency',
+        title: 'Java 内存模型（JMM）、volatile 与锁升级底层原理',
+        group: 'Java 基础',
+        level: '进阶',
+        minutes: 25,
+        link: '/backend/java-basics/jmm-and-concurrency',
+        hasQuiz: true
+      },
+      {
+        id: 'backend/java-basics/aqs-and-threadpool',
+        title: 'AQS、ReentrantLock、线程池与 ThreadLocal 深度剖析',
+        group: 'Java 基础',
+        level: '进阶',
+        minutes: 25,
+        link: '/backend/java-basics/aqs-and-threadpool',
+        hasQuiz: true
+      },
+      {
+        id: 'backend/java-basics/jvm-classloading-and-gc',
+        title: 'JVM 类加载机制、双亲委派与内存/GC 核心原理',
+        group: 'Java 基础',
+        level: '核心',
+        minutes: 26,
+        link: '/backend/java-basics/jvm-classloading-and-gc',
+        hasQuiz: true
+      },
+      {
+        id: 'backend/java-basics/collections-and-hashmap',
+        title: 'Java 集合底层、HashMap 与 ConcurrentHashMap 演进详解',
+        group: 'Java 基础',
+        level: '核心',
+        minutes: 24,
+        link: '/backend/java-basics/collections-and-hashmap',
+        hasQuiz: true
       }
     ]
   },
