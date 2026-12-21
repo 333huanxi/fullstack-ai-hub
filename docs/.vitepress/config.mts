@@ -73,7 +73,7 @@ function buildSidebar(): DefaultTheme.SidebarMulti {
     const groups: DefaultTheme.SidebarItem[] = []
     if (mainItems.length > 0) {
       groups.push({
-        text: `${track.icon} ${track.title}`,
+        text: track.title,
         items: mainItems
       })
     }
@@ -86,14 +86,6 @@ function buildSidebar(): DefaultTheme.SidebarMulti {
       })
     }
 
-    groups.push({
-      text: '快捷切换专栏',
-      items: CURRICULUM.filter((other) => other.key !== track.key).map((other) => ({
-        text: `${other.icon} ${other.title}`,
-        link: other.indexLink
-      }))
-    })
-
     sidebar[`/${track.key}/`] = groups
   }
   return sidebar
@@ -104,7 +96,7 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'DevCraft',
   titleTemplate: ':title | DevCraft · 全栈与 AI 实战指南',
-  description: '面向工程一线的全栈开发、云原生运维与 AI 应用体系化知识库',
+  description: '面向工程一线的全栈开发、云原生与 AI 应用体系化知识库',
   cleanUrls: true,
   lastUpdated: false,
   head: [
@@ -132,11 +124,19 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '学习路线', link: '/roadmap/', activeMatch: '^/roadmap/' },
-      { text: '后端与架构', link: '/backend/', activeMatch: '^/backend/' },
+      {
+        text: 'Java 与后端',
+        activeMatch: '^/backend/',
+        items: [
+          { text: 'Java 核心专题（6 篇）', link: '/backend/java-basics/generics' },
+          { text: '后端核心知识地图', link: '/backend/' },
+          { text: '高并发与 Redis 架构', link: '/backend/caching-and-concurrency' }
+        ]
+      },
       { text: '前端开发', link: '/frontend/', activeMatch: '^/frontend/' },
       { text: '云原生与运维', link: '/devops/', activeMatch: '^/devops/' },
-      { text: 'AI 工程实战', link: '/ai/', activeMatch: '^/ai/' },
-      { text: '实战踩坑录', link: '/troubleshooting/', activeMatch: '^/troubleshooting/' }
+      { text: 'AI 工程', link: '/ai/', activeMatch: '^/ai/' },
+      { text: '实战踩坑', link: '/troubleshooting/', activeMatch: '^/troubleshooting/' }
     ],
     sidebar: buildSidebar(),
     outline: {
@@ -191,7 +191,7 @@ export default defineConfig({
       }
     },
     footer: {
-      message: '零服务器 · 零数据库 · 纯静态构建 · 面向工程一线的体系化学习站点',
+      message: '面向工程一线的全栈开发、云原生与 AI 应用体系化知识库',
       copyright: 'DevCraft · 全栈与 AI 实战指南 · Built with VitePress'
     }
   }

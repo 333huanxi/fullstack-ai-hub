@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { useLearningProgress } from '../composables/useLearningProgress'
+import TrackIcon from './TrackIcon.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -11,6 +12,9 @@ const props = withDefaults(
     compact: false
   }
 )
+
+const COLLAPSE_THRESHOLD = 3
+const PREVIEW_COUNT = 2
 
 const {
   completedCount,
@@ -22,14 +26,45 @@ const {
 } = useLearningProgress()
 
 const confirmingReset = ref(false)
+const expandedTracks = ref<Record<string, boolean>>({})
+
+const hasAnyExpanded = computed(() =>
+  Object.values(expandedTracks.value).some(Boolean)
+)
 
 const stageLabel = computed(() => {
-  if (overallPercent.value === 0) return '准备启航'
+  if (overallPercent.value === 0) return '尚未开始'
   if (overallPercent.value < 40) return '夯实底座'
   if (overallPercent.value < 80) return '稳步进阶'
-  if (overallPercent.value < 100) return '冲刺通关'
-  return '全栈与 AI 全通关 🎉'
+  if (overallPercent.value < 100) return '冲刺收官'
+  return '全站已通关'
 })
+
+function isTrackCollapsible(chapterCount: number): boolean {
+  return chapterCount > COLLAPSE_THRESHOLD
+}
+
+function isTrackExpanded(trackKey: string): boolean {
+  return Boolean(expandedTracks.value[trackKey])
+}
+
+function toggleTrackExpand(trackKey: string) {
+  expandedTracks.value = {
+    ...expandedTracks.value,
+    [trackKey]: !expandedTracks.value[trackKey]
+  }
+}
+
+function getVisibleChapters<T>(trackKey: string, chapters: T[]): T[] {
+  if (!isTrackCollapsible(chapters.length) || isTrackExpanded(trackKey)) {
+    return chapters
+  }
+  return chapters.slice(0, PREVIEW_COUNT)
+}
+
+function getHiddenDoneCount(chapters: { id: string }[]): number {
+  return chapters.slice(PREVIEW_COUNT).filter((ch) => isCompleted(ch.id)).length
+}
 
 function handleResetClick() {
   if (!confirmingReset.value) {
@@ -52,42 +87,40 @@ function cancelReset() {
     :class="{ 'is-compact': props.compact }"
     data-testid="learning-dashboard"
   >
-    <div class="dc-db-header">
+    <div class="dc-db-top">
       <div class="dc-db-heading">
-        <div class="dc-db-eyebrow">
-          <span class="dc-db-dot" />
-          <span>零数据库轻互动 · LocalStorage 实时同步</span>
+        <div class="dc-db-title-row">
+          <span class="dc-db-title">全站学习进度</span>
+          <span class="dc-db-stage">{{ stageLabel }}</span>
         </div>
-        <h2 class="dc-db-title">个人学习进度看板</h2>
         <p class="dc-db-subtitle">
-          在每篇实战教程底部点击「标记本节已学完」，即可自动沉淀你的全栈与 AI 学习轨迹。
+          在每篇教程底部完成打卡，进度自动保存在本地浏览器。
         </p>
       </div>
 
       <div class="dc-db-summary">
-        <div class="dc-db-metric">
-          <span class="dc-db-metric-val" data-testid="dashboard-completed-count">
-            {{ completedCount }}<small>/{{ totalCount }}</small>
-          </span>
-          <span class="dc-db-metric-label">已学完章节</span>
-        </div>
-        <div class="dc-db-divider" />
-        <div class="dc-db-metric">
-          <span class="dc-db-metric-val is-accent" data-testid="dashboard-overall-percent">
-            {{ overallPercent }}%
-          </span>
-          <span class="dc-db-metric-label">{{ stageLabel }}</span>
-        </div>
+        <span class="dc-db-metric" data-testid="dashboard-completed-count">
+          <strong>{{ completedCount }}</strong>
+          <span class="dc-db-total"> / {{ totalCount }} 篇</span>
+        </span>
+        <span class="dc-db-sep" aria-hidden="true" />
+        <span class="dc-db-percent" data-testid="dashboard-overall-percent">
+          {{ overallPercent }}%
+        </span>
       </div>
     </div>
 
-    <div class="dc-db-overall-bar-wrap">
-      <div class="dc-db-overall-track">
-        <div
-          class="dc-db-overall-fill"
-          :style="{ width: `${overallPercent}%` }"
-        />
+    <div class="dc-db-bar-row">
+      <div
+        class="dc-db-overall-track"
+        role="progressbar"
+        :aria-valuenow="overallPercent"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+        <div class="dc-db-overall-fill" :style="{ width: `${overallPercent}%` }" />
       </div>
+
       <div class="dc-db-reset-wrap">
         <template v-if="!confirmingReset">
           <button
@@ -101,36 +134,34 @@ function cancelReset() {
           </button>
         </template>
         <template v-else>
-          <span class="dc-db-confirm-tip">清空全部打卡？</span>
+          <span class="dc-db-confirm-tip">清空记录？</span>
           <button
             type="button"
             class="dc-db-reset-btn is-danger"
             data-testid="dashboard-reset-confirm"
             @click="handleResetClick"
           >
-            确认重置
+            确认
           </button>
-          <button
-            type="button"
-            class="dc-db-reset-btn"
-            @click="cancelReset"
-          >
+          <button type="button" class="dc-db-reset-btn" @click="cancelReset">
             取消
           </button>
         </template>
       </div>
     </div>
 
-    <div class="dc-db-grid">
+    <div class="dc-db-grid" :class="{ 'has-expanded': hasAnyExpanded }">
       <article
         v-for="track in trackStats"
         :key="track.key"
         class="dc-track-card"
         :data-track="track.key"
       >
-        <div class="dc-track-top">
+        <div class="dc-track-head">
           <a class="dc-track-name" :href="withBase(track.indexLink)">
-            <span class="dc-track-icon">{{ track.icon }}</span>
+            <span class="dc-track-icon">
+              <TrackIcon :name="track.key" :size="16" />
+            </span>
             <span>{{ track.title }}</span>
           </a>
           <span class="dc-track-stat" :class="{ 'is-complete': track.percent === 100 }">
@@ -141,25 +172,107 @@ function cancelReset() {
         <div class="dc-track-bar">
           <div
             class="dc-track-bar-fill"
-            :style="{ width: `${track.percent}%`, backgroundColor: track.accent }"
+            :class="{ 'is-complete': track.percent === 100 }"
+            :style="{ width: `${track.percent}%` }"
           />
         </div>
 
         <ul class="dc-chapter-list">
-          <li v-for="chapter in track.chapters" :key="chapter.id" class="dc-chapter-item">
+          <li
+            v-for="(chapter, idx) in getVisibleChapters(track.key, track.chapters)"
+            :key="chapter.id"
+            class="dc-chapter-item"
+          >
+            <div
+              v-if="
+                chapter.group &&
+                (idx === 0 ||
+                  getVisibleChapters(track.key, track.chapters)[idx - 1]?.group !== chapter.group)
+              "
+              class="dc-chapter-group-label"
+            >
+              {{ chapter.group }}
+            </div>
             <a
               class="dc-chapter-link"
               :class="{ 'is-done': isCompleted(chapter.id) }"
               :href="withBase(chapter.link)"
             >
-              <span class="dc-chapter-check" :class="{ 'is-done': isCompleted(chapter.id) }">
-                {{ isCompleted(chapter.id) ? '✓' : '' }}
+              <span
+                class="dc-chapter-check"
+                :class="{ 'is-done': isCompleted(chapter.id) }"
+                aria-hidden="true"
+              >
+                <svg
+                  v-if="isCompleted(chapter.id)"
+                  width="10"
+                  height="10"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="2.2 6.2 4.8 8.8 9.8 3.2" />
+                </svg>
               </span>
               <span class="dc-chapter-text">{{ chapter.title }}</span>
-              <span v-if="chapter.hasQuiz" class="dc-chapter-quiz-tag">含自测</span>
             </a>
           </li>
         </ul>
+
+        <div class="dc-track-foot">
+          <button
+            v-if="isTrackCollapsible(track.chapters.length)"
+            type="button"
+            class="dc-track-toggle"
+            :data-testid="`track-toggle-${track.key}`"
+            @click="toggleTrackExpand(track.key)"
+          >
+            <template v-if="!isTrackExpanded(track.key)">
+              <span>
+                展开其余 {{ track.chapters.length - PREVIEW_COUNT }} 篇<template
+                  v-if="getHiddenDoneCount(track.chapters) > 0"
+                >（已学 {{ getHiddenDoneCount(track.chapters) }} 篇）</template>
+              </span>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </template>
+            <template v-else>
+              <span>收起章节列表</span>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="18 15 12 9 6 15" />
+              </svg>
+            </template>
+          </button>
+
+          <a v-else class="dc-track-enter" :href="withBase(track.indexLink)">
+            <span>进入专栏</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </article>
     </div>
   </section>
@@ -167,151 +280,119 @@ function cancelReset() {
 
 <style scoped>
 .dc-dashboard {
-  margin: 28px 0;
-  padding: 28px;
-  border-radius: 20px;
+  margin: 24px 0;
+  padding: 20px;
+  border-radius: 14px;
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
-  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
 }
 
-.dark .dc-dashboard {
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.26);
-}
-
-.dc-dashboard.is-compact {
-  padding: 20px;
-}
-
-.dc-db-header {
+.dc-db-top {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 18px;
+  gap: 12px 16px;
+  margin-bottom: 14px;
 }
 
-.dc-db-eyebrow {
-  display: inline-flex;
+.dc-db-title-row {
+  display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--vp-c-brand-1);
-  margin-bottom: 6px;
-}
-
-.dc-db-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
-  box-shadow: 0 0 0 3px var(--vp-c-brand-soft);
+  margin-bottom: 4px;
 }
 
 .dc-db-title {
-  margin: 0 0 6px !important;
-  padding: 0 !important;
-  border: none !important;
-  font-size: 22px !important;
-  font-weight: 800 !important;
-  line-height: 1.3 !important;
+  font-size: 15.5px;
+  font-weight: 650;
   color: var(--vp-c-text-1);
+  line-height: 1.3;
+}
+
+.dc-db-stage {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vp-c-text-3);
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
 }
 
 .dc-db-subtitle {
   margin: 0 !important;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.55;
   color: var(--vp-c-text-2);
-  line-height: 1.6;
 }
 
 .dc-db-summary {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
-  padding: 12px 18px;
-  border-radius: 14px;
-  background: var(--vp-c-bg);
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
   border: 1px solid var(--vp-c-divider);
-}
-
-.dc-db-metric {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 78px;
-}
-
-.dc-db-metric-val {
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg);
   font-variant-numeric: tabular-nums;
 }
 
-.dc-db-metric-val small {
-  font-size: 14px;
-  font-weight: 600;
+.dc-db-metric {
+  font-size: 13.5px;
+  color: var(--vp-c-text-1);
+}
+
+.dc-db-metric strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.dc-db-total {
+  margin-left: 2px;
+  font-size: 12.5px;
   color: var(--vp-c-text-3);
 }
 
-.dc-db-metric-val.is-accent {
-  background: linear-gradient(120deg, #2563eb 10%, #7c3aed 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.dark .dc-db-metric-val.is-accent {
-  background: linear-gradient(120deg, #38bdf8 10%, #a78bfa 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.dc-db-metric-label {
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--vp-c-text-2);
-}
-
-.dc-db-divider {
+.dc-db-sep {
   width: 1px;
-  height: 34px;
+  height: 14px;
   background: var(--vp-c-divider);
 }
 
-.dc-db-overall-bar-wrap {
+.dc-db-percent {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+}
+
+.dc-db-bar-row {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 22px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 .dc-db-overall-track {
-  flex: 1 1 260px;
-  height: 10px;
+  flex: 1 1 auto;
+  height: 6px;
   border-radius: 999px;
-  background: var(--vp-c-default-soft);
+  background: var(--dc-bar-track);
   overflow: hidden;
 }
 
 .dc-db-overall-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #0ea5e9 0%, #2563eb 50%, #7c3aed 100%);
+  background: var(--vp-c-brand-1);
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  min-width: 0;
 }
 
 .dc-db-reset-wrap {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .dc-db-confirm-tip {
@@ -320,15 +401,15 @@ function cancelReset() {
 }
 
 .dc-db-reset-btn {
-  padding: 5px 12px;
-  border-radius: 8px;
+  padding: 4px 10px;
+  border-radius: 7px;
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg);
   color: var(--vp-c-text-2);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: border-color 0.16s ease, color 0.16s ease;
 }
 
 .dc-db-reset-btn:hover:not(:disabled) {
@@ -342,41 +423,42 @@ function cancelReset() {
 }
 
 .dc-db-reset-btn.is-danger {
-  border-color: #ef4444;
-  background: #ef4444;
+  border-color: #dc2626;
+  background: #dc2626;
   color: #ffffff;
 }
 
 .dc-db-reset-btn.is-danger:hover {
-  background: #dc2626;
+  background: #b91c1c;
   color: #ffffff;
 }
 
 .dc-db-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.dc-db-grid.has-expanded {
+  align-items: start;
 }
 
 .dc-track-card {
-  padding: 18px;
-  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 16px 13px;
+  border-radius: 12px;
   border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  background: var(--dc-card-bg);
+  transition: border-color 0.18s ease;
 }
 
 .dc-track-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--vp-c-brand-2);
-  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.08);
+  border-color: var(--dc-card-hover-border);
 }
 
-.dark .dc-track-card:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-}
-
-.dc-track-top {
+.dc-track-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -388,10 +470,11 @@ function cancelReset() {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 650;
   color: var(--vp-c-text-1) !important;
   text-decoration: none !important;
+  min-width: 0;
 }
 
 .dc-track-name:hover {
@@ -399,21 +482,27 @@ function cancelReset() {
 }
 
 .dc-track-icon {
-  font-size: 17px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--dc-icon-border);
+  background: var(--dc-icon-bg);
+  color: var(--dc-icon-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .dc-track-stat {
   font-size: 12px;
-  font-weight: 700;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--vp-c-default-soft);
-  color: var(--vp-c-text-2);
+  font-weight: 600;
+  color: var(--vp-c-text-3);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .dc-track-stat.is-complete {
-  background: rgba(16, 185, 129, 0.16);
   color: #059669;
 }
 
@@ -422,9 +511,9 @@ function cancelReset() {
 }
 
 .dc-track-bar {
-  height: 6px;
+  height: 4px;
   border-radius: 999px;
-  background: var(--vp-c-default-soft);
+  background: var(--dc-bar-track);
   overflow: hidden;
   margin-bottom: 12px;
 }
@@ -432,7 +521,12 @@ function cancelReset() {
 .dc-track-bar-fill {
   height: 100%;
   border-radius: 999px;
+  background: var(--vp-c-brand-1);
   transition: width 0.35s ease;
+}
+
+.dc-track-bar-fill.is-complete {
+  background: #10b981;
 }
 
 .dc-chapter-list {
@@ -441,7 +535,8 @@ function cancelReset() {
   padding: 0 !important;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
+  flex: 1 1 auto;
 }
 
 .dc-chapter-item {
@@ -449,12 +544,22 @@ function cancelReset() {
   padding: 0 !important;
 }
 
+.dc-chapter-group-label {
+  margin: 8px 0 4px;
+  padding: 6px 6px 0;
+  border-top: 1px dashed var(--vp-c-divider);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--vp-c-text-3);
+  letter-spacing: 0.02em;
+}
+
 .dc-chapter-link {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  padding: 5px 6px;
+  border-radius: 7px;
   font-size: 13px;
   line-height: 1.45;
   color: var(--vp-c-text-2) !important;
@@ -472,18 +577,17 @@ function cancelReset() {
 }
 
 .dc-chapter-check {
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
   border-radius: 50%;
   border: 1.5px solid var(--vp-c-divider);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
-  font-weight: 800;
   color: #ffffff;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .dc-chapter-check.is-done {
@@ -494,33 +598,45 @@ function cancelReset() {
 .dc-chapter-text {
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.dc-chapter-quiz-tag {
-  flex: 0 0 auto;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 1px 6px;
-  border-radius: 6px;
-  color: #7c3aed;
-  background: rgba(124, 58, 237, 0.1);
+.dc-track-foot {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--vp-c-divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.dark .dc-chapter-quiz-tag {
-  color: #c4b5fd;
-  background: rgba(139, 92, 246, 0.2);
+.dc-track-toggle,
+.dc-track-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--vp-c-text-2) !important;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
 }
 
-@media (max-width: 640px) {
+.dc-track-toggle:hover,
+.dc-track-enter:hover {
+  color: var(--vp-c-brand-1) !important;
+}
+
+@media (max-width: 680px) {
   .dc-dashboard {
-    padding: 18px;
+    padding: 16px;
   }
-  .dc-db-summary {
-    width: 100%;
-    justify-content: space-around;
+
+  .dc-db-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

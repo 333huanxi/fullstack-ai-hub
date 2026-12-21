@@ -15,13 +15,19 @@ export interface ChapterItem {
   hasQuiz?: boolean
 }
 
+export type TrackKey =
+  | 'roadmap'
+  | 'backend'
+  | 'frontend'
+  | 'devops'
+  | 'ai'
+  | 'troubleshooting'
+
 export interface TrackSection {
-  key: string
+  key: TrackKey | string
   title: string
   shortTitle: string
   description: string
-  accent: string
-  icon: string
   indexLink: string
   chapters: ChapterItem[]
 }
@@ -31,9 +37,7 @@ export const CURRICULUM: TrackSection[] = [
     key: 'roadmap',
     title: '学习路线',
     shortTitle: '成长路线',
-    description: '从全栈底座到 AI Agent 工程化，明确阶段目标、核心能力与可验证里程碑。',
-    accent: '#2563EB',
-    icon: '🧭',
+    description: '从全栈底座到 AI Agent 工程化，梳理阶段目标、核心能力与可验证实战里程碑。',
     indexLink: '/roadmap/',
     chapters: [
       {
@@ -56,9 +60,7 @@ export const CURRICULUM: TrackSection[] = [
     key: 'backend',
     title: '后端与架构',
     shortTitle: '后端架构',
-    description: '夯实 JVM、并发、分布式缓存与数据一致性，构建高可用服务端系统。',
-    accent: '#4F46E5',
-    icon: '⚙️',
+    description: '围绕 Java 核心、JVM、并发、Redis 缓存与数据一致性，构建高可用服务端系统。',
     indexLink: '/backend/',
     chapters: [
       {
@@ -136,9 +138,7 @@ export const CURRICULUM: TrackSection[] = [
     key: 'frontend',
     title: '前端开发',
     shortTitle: '现代前端',
-    description: 'TypeScript 类型体系、React 组件架构、状态分层与现代构建性能优化。',
-    accent: '#0891B2',
-    icon: '🎨',
+    description: '覆盖 TypeScript 类型体系、React 组件架构、状态分层与现代构建性能优化。',
     indexLink: '/frontend/',
     chapters: [
       {
@@ -161,9 +161,7 @@ export const CURRICULUM: TrackSection[] = [
     key: 'devops',
     title: '云原生与运维',
     shortTitle: '云原生运维',
-    description: 'Docker 生产安全规范与 Kubernetes 核心对象、网络链路和线上排障指南。',
-    accent: '#0D9488',
-    icon: '🐳',
+    description: '聚焦 Docker 生产安全规范与 Kubernetes 核心对象、网络链路及线上排障指南。',
     indexLink: '/devops/',
     chapters: [
       {
@@ -187,9 +185,7 @@ export const CURRICULUM: TrackSection[] = [
     key: 'ai',
     title: 'AI 与工程实践',
     shortTitle: 'AI 工程',
-    description: '从 Prompt/Context 工程到 RAG、Function Calling、MCP 与可控 Agent 闭环。',
-    accent: '#7C3AED',
-    icon: '🤖',
+    description: '从 Prompt 与上下文工程到 RAG、Function Calling、MCP 与可控 Agent 闭环。',
     indexLink: '/ai/',
     chapters: [
       {
@@ -213,9 +209,7 @@ export const CURRICULUM: TrackSection[] = [
     key: 'troubleshooting',
     title: '实战踩坑录',
     shortTitle: '排障踩坑',
-    description: '系统化线上排障方法论，沉淀构建、依赖源、网络与容器高频故障根因速查。',
-    accent: '#D97706',
-    icon: '🛠️',
+    description: '沉淀系统化线上排障方法论，涵盖构建、依赖源、网络与容器高频故障根因速查。',
     indexLink: '/troubleshooting/',
     chapters: [
       {

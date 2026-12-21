@@ -59,22 +59,22 @@ async function renderDiagram() {
             background: '#0f172a',
             primaryColor: '#1e293b',
             primaryTextColor: '#f1f5f9',
-            primaryBorderColor: '#38bdf8',
-            secondaryColor: '#1e1b4b',
-            secondaryTextColor: '#e0e7ff',
-            secondaryBorderColor: '#818cf8',
-            tertiaryColor: '#172554',
-            tertiaryTextColor: '#dbeafe',
-            tertiaryBorderColor: '#60a5fa',
+            primaryBorderColor: '#60a5fa',
+            secondaryColor: '#172554',
+            secondaryTextColor: '#e2e8f0',
+            secondaryBorderColor: '#3b82f6',
+            tertiaryColor: '#1e293b',
+            tertiaryTextColor: '#cbd5e1',
+            tertiaryBorderColor: '#475569',
             lineColor: '#94a3b8',
             textColor: '#e2e8f0',
             mainBkg: '#1e293b',
-            nodeBorder: '#38bdf8',
-            clusterBkg: '#111827',
+            nodeBorder: '#60a5fa',
+            clusterBkg: '#0f172a',
             clusterBorder: '#334155',
             edgeLabelBackground: '#0f172a',
             actorBkg: '#1e293b',
-            actorBorder: '#38bdf8',
+            actorBorder: '#60a5fa',
             actorTextColor: '#f8fafc',
             signalColor: '#94a3b8',
             signalTextColor: '#f8fafc',
@@ -85,26 +85,26 @@ async function renderDiagram() {
         : {
             darkMode: false,
             background: '#ffffff',
-            primaryColor: '#eff6ff',
+            primaryColor: '#f8fafc',
             primaryTextColor: '#0f172a',
             primaryBorderColor: '#2563eb',
-            secondaryColor: '#f5f3ff',
-            secondaryTextColor: '#1e1b4b',
-            secondaryBorderColor: '#6366f1',
-            tertiaryColor: '#ecfeff',
-            tertiaryTextColor: '#164e63',
-            tertiaryBorderColor: '#0891b2',
-            lineColor: '#475569',
+            secondaryColor: '#eff6ff',
+            secondaryTextColor: '#1e3a8a',
+            secondaryBorderColor: '#3b82f6',
+            tertiaryColor: '#f1f5f9',
+            tertiaryTextColor: '#334155',
+            tertiaryBorderColor: '#94a3b8',
+            lineColor: '#64748b',
             textColor: '#1e293b',
-            mainBkg: '#eff6ff',
+            mainBkg: '#f8fafc',
             nodeBorder: '#2563eb',
             clusterBkg: '#f8fafc',
             clusterBorder: '#cbd5e1',
             edgeLabelBackground: '#ffffff',
-            actorBkg: '#eff6ff',
+            actorBkg: '#f8fafc',
             actorBorder: '#2563eb',
             actorTextColor: '#0f172a',
-            signalColor: '#475569',
+            signalColor: '#64748b',
             signalTextColor: '#0f172a',
             labelBoxBkgColor: '#f8fafc',
             labelBoxBorderColor: '#cbd5e1',
@@ -149,15 +149,10 @@ watch(isDark, () => {
 <style scoped>
 .dc-mermaid-card {
   margin: 24px 0;
-  border-radius: 14px;
+  border-radius: 12px;
   border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
+  background: var(--dc-card-bg);
   overflow: hidden;
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
-}
-
-.dark .dc-mermaid-card {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
 .dc-mermaid-header {
@@ -166,14 +161,14 @@ watch(isDark, () => {
   justify-content: space-between;
   padding: 8px 16px;
   border-bottom: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-alt);
+  background: var(--vp-c-bg-soft);
 }
 
 .dc-mermaid-badge {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--vp-c-brand-1);
+  color: var(--vp-c-text-2);
 }
 
 .dc-mermaid-canvas {
