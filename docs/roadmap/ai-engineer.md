@@ -51,7 +51,19 @@ flowchart TD
 | 进阶 | 企业技术文档混合检索问答助手 | Top-5 召回率 >= 88%，引用可溯源，无文档时正确拒答 |
 | 高阶 | 带只读排障工具的 SRE/研发 Agent | 工具调用准确率、步数上限保护、敏感操作人工审批拦截 |
 
-## 延伸阅读
+## 延伸阅读（8 篇系统实战课程）
 
-- [大模型核心概念与 Prompt / Context 工程实践](/ai/)
-- [RAG、Function Calling、MCP 与 AI Agent 实战架构入门](/ai/agent-mcp-rag)
+按从底层协议到企业生产落地的学习顺序，可对照以下专题逐篇精读与实战：
+
+- **基础与全景认知**
+  - [大模型核心概念与 Prompt / Context 工程实践](/ai/)
+  - [RAG、Function Calling、MCP 与 AI Agent 实战架构入门](/ai/agent-mcp-rag)
+- **核心协议与检索进阶**
+  - [Tool Calling 与 MCP（Model Context Protocol）深度原理与实战](/ai/mcp-and-tool-calling)
+  - [上下文工程、记忆系统与 Skills 渐进式架构实战](/ai/context-memory-and-skills)
+  - [生产级混合 RAG 架构：切片、Hybrid Search、Rerank 与防幻觉](/ai/production-rag-architecture)
+- **主流工程框架与多 Agent 编排**
+  - [Java 后端切入 AI：Spring AI 核心架构、Tool Calling 与 MCP 实战](/ai/spring-ai-enterprise-agent)
+  - [可控状态机与多 Agent 编排：LangGraph 与 Multi-Agent 架构模式](/ai/langgraph-and-multi-agent)
+- **安全治理、可观测与评测闭环**
+  - [生产级 Agent 安全治理、可观测（LLMOps）与自动化评测（Eval）体系](/ai/agent-security-eval-llmops)

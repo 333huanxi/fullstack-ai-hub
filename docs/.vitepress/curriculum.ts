@@ -202,6 +202,60 @@ export const CURRICULUM: TrackSection[] = [
         minutes: 16,
         link: '/ai/agent-mcp-rag',
         hasQuiz: true
+      },
+      {
+        id: 'ai/mcp-and-tool-calling',
+        title: 'Tool Calling 与 MCP（Model Context Protocol）深度原理与实战',
+        group: '核心协议与检索',
+        level: '核心',
+        minutes: 22,
+        link: '/ai/mcp-and-tool-calling',
+        hasQuiz: true
+      },
+      {
+        id: 'ai/context-memory-and-skills',
+        title: '上下文工程、记忆系统与 Skills 渐进式架构实战',
+        group: '核心协议与检索',
+        level: '核心',
+        minutes: 22,
+        link: '/ai/context-memory-and-skills',
+        hasQuiz: true
+      },
+      {
+        id: 'ai/production-rag-architecture',
+        title: '生产级混合 RAG 架构：切片、Hybrid Search、Rerank 与防幻觉',
+        group: '核心协议与检索',
+        level: '进阶',
+        minutes: 25,
+        link: '/ai/production-rag-architecture',
+        hasQuiz: true
+      },
+      {
+        id: 'ai/spring-ai-enterprise-agent',
+        title: 'Java 后端切入 AI：Spring AI 核心架构、Tool Calling 与 MCP 实战',
+        group: '框架工程实战',
+        level: '实战',
+        minutes: 26,
+        link: '/ai/spring-ai-enterprise-agent',
+        hasQuiz: true
+      },
+      {
+        id: 'ai/langgraph-and-multi-agent',
+        title: '可控状态机与多 Agent 编排：LangGraph 与 Multi-Agent 架构模式',
+        group: '框架工程实战',
+        level: '进阶',
+        minutes: 25,
+        link: '/ai/langgraph-and-multi-agent',
+        hasQuiz: true
+      },
+      {
+        id: 'ai/agent-security-eval-llmops',
+        title: '生产级 Agent 安全治理、可观测（LLMOps）与自动化评测（Eval）体系',
+        group: '生产治理与评测',
+        level: '实战',
+        minutes: 24,
+        link: '/ai/agent-security-eval-llmops',
+        hasQuiz: true
       }
     ]
   },

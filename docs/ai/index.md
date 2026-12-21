@@ -44,6 +44,17 @@
 4. **用 Few-Shot 示例消除边界歧义**：与其写 500 字抽象规则，不如给出 2–3 个包含边界案例（Edge Case）的“输入 → 期望输出”高质量示范。
 5. **版本化管理与回归评测**：把 Prompt 模板当作代码纳入 Git 管理，每次修改都在固定评测集上对比准确率、格式合规率与 Token 消耗。
 
-## 下一步深入实战
+## 四、AI Agent 系统实战课程导航
 
-掌握上下文与结构化输出后，进入下一篇构建真正的 AI 工程闭环：[RAG、Function Calling、MCP 与 AI Agent 实战架构入门](/ai/agent-mcp-rag)。
+本专栏按「基础入门 → 核心协议与检索 → 框架工程实战 → 生产治理与评测」共 8 篇循序渐进展开，建议按以下顺序系统通读：
+
+1. **全景入门**：[RAG、Function Calling、MCP 与 AI Agent 实战架构入门](/ai/agent-mcp-rag)
+2. **核心协议与检索**：
+   - [Tool Calling 与 MCP（Model Context Protocol）深度原理与实战](/ai/mcp-and-tool-calling)
+   - [上下文工程、记忆系统与 Skills 渐进式架构实战](/ai/context-memory-and-skills)
+   - [生产级混合 RAG 架构：切片、Hybrid Search、Rerank 与防幻觉](/ai/production-rag-architecture)
+3. **框架工程实战**：
+   - [Java 后端切入 AI：Spring AI 核心架构、Tool Calling 与 MCP 实战](/ai/spring-ai-enterprise-agent)
+   - [可控状态机与多 Agent 编排：LangGraph 与 Multi-Agent 架构模式](/ai/langgraph-and-multi-agent)
+4. **生产治理与评测**：
+   - [生产级 Agent 安全治理、可观测（LLMOps）与自动化评测（Eval）体系](/ai/agent-security-eval-llmops)

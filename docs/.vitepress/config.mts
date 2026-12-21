@@ -135,7 +135,17 @@ export default defineConfig({
       },
       { text: '前端开发', link: '/frontend/', activeMatch: '^/frontend/' },
       { text: '云原生与运维', link: '/devops/', activeMatch: '^/devops/' },
-      { text: 'AI 工程', link: '/ai/', activeMatch: '^/ai/' },
+      {
+        text: 'AI 工程',
+        activeMatch: '^/ai/',
+        items: [
+          { text: 'AI 与 Prompt 基础', link: '/ai/' },
+          { text: 'MCP、记忆与混合 RAG', link: '/ai/mcp-and-tool-calling' },
+          { text: 'Spring AI（Java）实战', link: '/ai/spring-ai-enterprise-agent' },
+          { text: 'LangGraph 与多 Agent 编排', link: '/ai/langgraph-and-multi-agent' },
+          { text: '安全治理与 Eval 评测', link: '/ai/agent-security-eval-llmops' }
+        ]
+      },
       { text: '实战踩坑', link: '/troubleshooting/', activeMatch: '^/troubleshooting/' }
     ],
     sidebar: buildSidebar(),
