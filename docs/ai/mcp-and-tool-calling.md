@@ -206,7 +206,7 @@ MCP 采用经典的客户端—服务器架构，但在客户端一侧进一步�
 
 ### 3.3 JSON-RPC 2.0 握手与调用全链路时序
 
-MCP 所有消息均严格遵循 **JSON-RPC 2.0** 规范（包含 `Request`、`Response` 与单向 `Notification`）。连接建立后必须先完成 `initialize` 能力协商，再进入工具发现与调用：
+MCP 所有消息均严格遵循 **JSON-RPC 2.0** 规范（包含 `Request`、`Response` 与单向 `Notification`）。连接建立后必须先完成 `initialize` 能力协商，再进入工具发现与调用（若希望系统掌握 JSON-RPC 2.0 的报文约束、标准错误码、Batch 乱序关联与 `stdio` 帧定界避坑，可配合精读 [JSON-RPC 2.0 协议深度原理与工程实战](/backend/json-rpc-2)）：
 
 ```mermaid
 sequenceDiagram

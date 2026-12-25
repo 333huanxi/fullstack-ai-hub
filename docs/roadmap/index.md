@@ -41,3 +41,4 @@ flowchart LR
 
 - 正在向 AI 工程方向转型？继续阅读 [AI 应用与 Agent 工程师成长路线图](/roadmap/ai-engineer)
 - 准备夯实高并发后端？直接进入 [高并发与 Redis 缓存架构实战](/backend/caching-and-concurrency)
+- 系统攻克云原生与生产编排？按序精读 Kubernetes 6 篇深度专题：[控制面架构与调度](/devops/k8s-architecture-and-scheduling) · [工作负载与优雅停机](/devops/k8s-workloads-and-probes) · [网络与 Gateway API](/devops/k8s-networking-and-ingress) · [持久化存储与配置](/devops/k8s-storage-and-config) · [RBAC 安全与 Helm/GitOps](/devops/k8s-security-helm-gitops) · [HPA 弹性与生产排障](/devops/k8s-autoscaling-observability-ops)

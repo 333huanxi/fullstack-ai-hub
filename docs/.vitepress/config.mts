@@ -130,11 +130,21 @@ export default defineConfig({
         items: [
           { text: 'Java 核心专题（6 篇）', link: '/backend/java-basics/generics' },
           { text: '后端核心知识地图', link: '/backend/' },
-          { text: '高并发与 Redis 架构', link: '/backend/caching-and-concurrency' }
+          { text: '高并发与 Redis 架构', link: '/backend/caching-and-concurrency' },
+          { text: 'JSON-RPC 2.0 协议实战', link: '/backend/json-rpc-2' }
         ]
       },
       { text: '前端开发', link: '/frontend/', activeMatch: '^/frontend/' },
-      { text: '云原生与运维', link: '/devops/', activeMatch: '^/devops/' },
+      {
+        text: '云原生与运维',
+        activeMatch: '^/devops/',
+        items: [
+          { text: 'Docker 与 K8s 基础', link: '/devops/' },
+          { text: 'K8s 架构、调度与工作负载', link: '/devops/k8s-architecture-and-scheduling' },
+          { text: 'K8s 网络与持久化存储', link: '/devops/k8s-networking-and-ingress' },
+          { text: 'RBAC 安全、Helm 与生产运维', link: '/devops/k8s-security-helm-gitops' }
+        ]
+      },
       {
         text: 'AI 工程',
         activeMatch: '^/ai/',

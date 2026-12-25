@@ -134,6 +134,17 @@ networks:
 | 7 | **资源配额护栏** | 设置合理的内存与 CPU 上限，防止单个异常容器拖垮整机 |
 | 8 | **数据持久化与备份** | 状态数据挂载命名 Volume 或宿主机独立数据盘，并验证定期备份恢复流程 |
 
-## 下一步进阶
+## 四、Kubernetes 系统实战课程导航
 
-当服务从单机走向多节点集群与自动弹性伸缩，继续学习 [Kubernetes 核心对象与线上排障速查](/devops/kubernetes-essentials)。
+当服务从单机容器走向多节点编排与生产高可用，本专栏按「基础速查 → K8s 核心架构与调度 → K8s 网络与存储 → 安全、编排与生产运维」共 8 篇体系化推进，建议按以下顺序系统通读：
+
+1. **核心对象速查**：[Kubernetes 核心对象与线上排障速查](/devops/kubernetes-essentials)
+2. **K8s 核心架构与调度**：
+   - [Kubernetes 控制面架构、etcd、调度器与声明式协调循环](/devops/k8s-architecture-and-scheduling)
+   - [工作负载深度实战：Deployment、StatefulSet、探针与优雅停机](/devops/k8s-workloads-and-probes)
+3. **K8s 网络与存储**：
+   - [Kubernetes 网络全景：CNI、Service、Ingress、Gateway API 与 CoreDNS](/devops/k8s-networking-and-ingress)
+   - [Kubernetes 持久化存储、ConfigMap/Secret 与配置管理实战](/devops/k8s-storage-and-config)
+4. **安全、编排与生产运维**：
+   - [Kubernetes 安全体系（RBAC、Pod 安全）与 Helm / Kustomize 多环境交付](/devops/k8s-security-helm-gitops)
+   - [Kubernetes 弹性伸缩（HPA/PDB）、可观测体系与生产故障排障实战](/devops/k8s-autoscaling-observability-ops)

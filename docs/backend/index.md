@@ -87,6 +87,7 @@ spring:
 - **[JVM 类加载机制、双亲委派与内存/GC 核心原理](/backend/java-basics/jvm-classloading-and-gc)**：掌握类初始化主动/被动引用、双亲委派与 SPI/Tomcat 打破委派、64 位对象布局与压缩指针、三色标记并发漏标（CMS 增量更新 vs G1 SATB）及 G1/ZGC 排障速查。
 - **[Java 集合底层、HashMap 与 ConcurrentHashMap 演进详解](/backend/java-basics/collections-and-hashmap)**：拆解集合选型与 LRU、`HashMap` 扰动函数/树化双条件/高低位扩容神技、`ConcurrentHashMap` JDK 7→8 桶头锁与多线程协助扩容，以及 `Fail-Fast` vs `Fail-Safe`。
 
-### 分布式架构与缓存进阶
+### 分布式架构、通信协议与缓存进阶
 
 - **[高并发与 Redis 缓存架构实战](/backend/caching-and-concurrency)**：缓存与高并发是后端面试和生产事故的最高频领域，系统掌握穿透/击穿/雪崩防护、双写一致性与分布式锁实战。
+- **[JSON-RPC 2.0 协议深度原理与工程实战](/backend/json-rpc-2)**：穿透 MCP 与 LSP 的共同底层协议，系统掌握 Request/Response/Notification/Batch 官方规范、标准错误码、`stdio` 帧定界与并发多路复用实战。

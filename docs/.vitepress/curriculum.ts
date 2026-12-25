@@ -79,6 +79,14 @@ export const CURRICULUM: TrackSection[] = [
         hasQuiz: true
       },
       {
+        id: 'backend/json-rpc-2',
+        title: 'JSON-RPC 2.0 协议深度原理与工程实战',
+        level: '核心',
+        minutes: 20,
+        link: '/backend/json-rpc-2',
+        hasQuiz: true
+      },
+      {
         id: 'backend/java-basics/generics',
         title: 'Java 泛型完全详解',
         group: 'Java 基础',
@@ -177,6 +185,60 @@ export const CURRICULUM: TrackSection[] = [
         level: '实战',
         minutes: 15,
         link: '/devops/kubernetes-essentials',
+        hasQuiz: true
+      },
+      {
+        id: 'devops/k8s-architecture-and-scheduling',
+        title: 'Kubernetes 控制面架构、etcd、调度器与声明式协调循环',
+        group: 'K8s 核心架构与调度',
+        level: '核心',
+        minutes: 24,
+        link: '/devops/k8s-architecture-and-scheduling',
+        hasQuiz: true
+      },
+      {
+        id: 'devops/k8s-workloads-and-probes',
+        title: '工作负载深度实战：Deployment、StatefulSet、探针与优雅停机',
+        group: 'K8s 核心架构与调度',
+        level: '核心',
+        minutes: 25,
+        link: '/devops/k8s-workloads-and-probes',
+        hasQuiz: true
+      },
+      {
+        id: 'devops/k8s-networking-and-ingress',
+        title: 'Kubernetes 网络全景：CNI、Service、Ingress、Gateway API 与 CoreDNS',
+        group: 'K8s 网络与存储',
+        level: '进阶',
+        minutes: 26,
+        link: '/devops/k8s-networking-and-ingress',
+        hasQuiz: true
+      },
+      {
+        id: 'devops/k8s-storage-and-config',
+        title: 'Kubernetes 持久化存储、ConfigMap/Secret 与配置管理实战',
+        group: 'K8s 网络与存储',
+        level: '核心',
+        minutes: 22,
+        link: '/devops/k8s-storage-and-config',
+        hasQuiz: true
+      },
+      {
+        id: 'devops/k8s-security-helm-gitops',
+        title: 'Kubernetes 安全体系（RBAC、Pod 安全）与 Helm / Kustomize 多环境交付',
+        group: '安全、编排与生产运维',
+        level: '进阶',
+        minutes: 24,
+        link: '/devops/k8s-security-helm-gitops',
+        hasQuiz: true
+      },
+      {
+        id: 'devops/k8s-autoscaling-observability-ops',
+        title: 'Kubernetes 弹性伸缩（HPA/PDB）、可观测体系与生产故障排障实战',
+        group: '安全、编排与生产运维',
+        level: '实战',
+        minutes: 25,
+        link: '/devops/k8s-autoscaling-observability-ops',
         hasQuiz: true
       }
     ]
